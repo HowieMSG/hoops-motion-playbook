@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-05",
+  "title": "Motion offense install",
+  "notes": "Today is all offense. Warm up with passing, layups and shooting from our motion spots, then build piece by piece until we run the full motion. Praise cuts, spacing and resets, even when the pass isn't completed.",
+  "blocks": [
+    {
+      "min": 8,
+      "title": "Star drill (passing)",
+      "drill": "star",
+      "items": [
+        "Pass two lines over, follow your pass",
+        "Call names, step into passes, jump-stop catches",
+        "Add a second ball when it's smooth"
+      ]
+    },
+    {
+      "min": 8,
+      "title": "Full-court layups",
+      "drill": "fclayups",
+      "items": [
+        "Two lines, both ends, full speed",
+        "Right side right hand, left side left hand",
+        "Finish with the pass-ahead version"
+      ]
+    },
+    {
+      "min": 6,
+      "title": "Competitive layups",
+      "drill": "complayups",
+      "items": [
+        "Two teams of 4, one per basket",
+        "First to 15 makes, or most in 90 seconds",
+        "Losers run a down-and-back"
+      ]
+    },
+    {
+      "min": 8,
+      "title": "3-spot shooting",
+      "drill": "3spot",
+      "items": [
+        "Corner, wing, top: our motion spots",
+        "5 shots per spot, partner rebounds",
+        "P works drop steps on both blocks"
+      ]
+    },
+    {
+      "min": 8,
+      "title": "Pass and cut, dribble-at backdoor (2v0)",
+      "drill": "passcut",
+      "items": [
+        "2v0 pass and cut, layup (4)",
+        "2v0 dribble-at backdoor (4)",
+        "Plant the outside foot, hand up on every cut"
+      ]
+    },
+    {
+      "min": 7,
+      "title": "3v0 pass, cut and fill",
+      "drill": "threeman",
+      "items": [
+        "Top and two wings, nonstop",
+        "Cutter clears, next player fills the top",
+        "5 passes, then a layup"
+      ]
+    },
+    {
+      "min": 8,
+      "title": "Split stations: post and guards",
+      "drill": "post",
+      "items": [
+        "Post: seal, feed, drop step, low cut, kick-out",
+        "Guards: 1v1 deny to backdoor",
+        "Swap at 4 minutes"
+      ]
+    },
+    {
+      "min": 3,
+      "title": "Water",
+      "items": [
+        "Quick water, then 5 on the floor in motion spots"
+      ]
+    },
+    {
+      "min": 10,
+      "title": "Shell 5v0: install the rules",
+      "drill": "shell5",
+      "items": [
+        "Rules 1-2: pass and cut, fill the hole",
+        "Rule 5: P follows the ball, cuts low",
+        "Rules 3-4: dribble-at and deny = backdoor",
+        "Add post entry, kick-out and reset"
+      ]
+    },
+    {
+      "min": 6,
+      "title": "Continuous motion 5v0: 5 trips, no shot",
+      "drill": "continuous",
+      "items": [
+        "Watch the 5-trip animation first (1 minute)",
+        "Run it: post entry, kick-out, reversal, reset",
+        "Coach calls the actions, nobody shoots until 5 clean trips"
+      ]
+    },
+    {
+      "min": 8,
+      "title": "Shell 5v3 (advantage)",
+      "drill": "shell53",
+      "items": [
+        "Three defenders deny, so backdoors open up",
+        "Backdoor or post basket = 2 points",
+        "P always plays post on offense"
+      ]
+    },
+    {
+      "min": 8,
+      "title": "Live motion scrimmage",
+      "drill": "scrim",
+      "items": [
+        "Three passes before any jump shot",
+        "Freeze it to fix spacing and resets",
+        "Both lineups: 4-out 1-in, then 5-out"
+      ]
+    },
+    {
+      "min": 2,
+      "title": "Free throws and wrap-up",
+      "items": [
+        "Pressure free throw",
+        "Huddle and say the 5 rules out loud"
+      ]
+    }
+  ]
+}

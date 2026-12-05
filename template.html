@@ -35,6 +35,7 @@ li{margin:0 0 5px}
 .ctrl button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
 .ctrl button:disabled{opacity:.35}
 .ctrl button.sm{flex:0 0 54px}
+.act{display:inline-block;background:#fde7e7;color:#c62828;font-weight:800;font-size:13px;border-radius:6px;padding:1px 7px;margin-right:4px}
 .trip{display:inline-block;background:#e7ecf7;color:var(--navy);font-weight:800;font-size:13px;border-radius:6px;padding:1px 7px;margin-right:4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:8px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -133,20 +134,33 @@ li{margin:0 0 5px}
 <section class="tab" id="tab-drills">
   <p class="muted">The drills are listed in practice order. Each one builds toward the full offense.</p>
 
-  <div class="card" id="d-warmup"><span class="tag">0:00 · 10 min</span><h3>Dynamic warm-up and form shooting</h3>
+  <h2>Warm-up</h2>
+  <div class="card" id="d-star"><h3>Star drill (passing)</h3>
+    <ul><li>Five lines in a star shape, about 15 feet apart. Pass to the line two spots over, then follow your pass to the back of that line.</li><li>Use chest and bounce passes. Call the receiver's name and step into every pass. Catch with two hands and jump-stop.</li><li>Once it's smooth, add a second ball. Count passes in a row and try to beat the record.</li></ul>
+    <div class="callout">Motion runs on catching, pivoting and passing on time. This is the same skill.</div></div>
+  <div class="card" id="d-fclayups"><h3>Full-court layups</h3>
+    <ul><li>Two lines at opposite corners of half court, each with a ball. Dribble full speed and finish a layup at each end.</li><li>Right side, right hand. Left side, left hand. The rebounder outlets to the next player and joins the other line.</li><li>Then switch to a pass-ahead version: outlet, sprint, and catch the ball ahead for the layup.</li></ul></div>
+  <div class="card" id="d-complayups"><h3>Competitive layups</h3>
+    <ul><li>Split into two teams of 4, one team at each basket. Same layup pattern as before.</li><li>First team to 15 makes wins, or the most makes in 90 seconds. Losers run a down-and-back.</li><li>Count out loud as a team. Misses don't count, so go hard but finish.</li></ul></div>
+  <div class="card" id="d-3spot"><h3>3-spot shooting</h3>
+    <ul><li>Shoot from the three motion spots: <b>corner, wing and top</b>. Pairs: one shoots, one rebounds and passes. Take 5 shots per spot, then switch.</li><li>Every catch is a jump stop facing the basket, ready to shoot. These are the catches you'll get in the offense.</li><li>P works the blocks: catch, chin, drop step and power layup, both sides.</li></ul>
+    <div class="diagram" data-static="d3spot"></div></div>
+
+  <h2>Motion offense progression</h2>
+  <div class="card" id="d-warmup"><h3>Dynamic warm-up and form shooting</h3>
     <ul><li>Players go baseline to baseline with jogging, high knees, carioca and defensive slides.</li><li>In pairs, players take one-hand form shots close to the rim and step back as they make them.</li><li><b>P shoots only from the blocks, off the glass.</b></li></ul></div>
 
-  <div class="card" id="d-handling"><span class="tag">0:10 · 10 min</span><h3>Ball handling, jump stops and pivots</h3>
+  <div class="card" id="d-handling"><h3>Ball handling, jump stops and pivots</h3>
     <ul><li><b>Two-ball stationary dribbling (3 min):</b> pound, alternate and low-high. Pair your skilled girl with a guard.</li><li><b>Full-court change of direction (4 min):</b> cross over or go between the legs at each cone, then finish with a layup.</li><li><b>Jump stop and pivot (3 min):</b> sprint, catch a self-toss, jump-stop, then front-pivot and reverse-pivot.</li></ul>
     <div class="callout">Motion breaks down when kids travel or bunch up after the catch. Every catch should be a jump stop, facing the basket.</div></div>
 
   <div class="grid two">
-    <div class="card" id="d-passcut"><span class="tag">0:20 · 4 min</span><h3>2v0 pass and cut</h3><p>The top player passes to the wing and basket-cuts. The wing hits her for a layup. Switch lines.</p><div class="diagram" data-play="dPassCut"></div></div>
-    <div class="card" id="d-backdoor"><span class="tag">0:24 · 4 min</span><h3>2v0 dribble-at backdoor</h3><p>The top player dribbles at the wing. The wing plants her outside foot, cuts backdoor and gets a bounce pass.</p><div class="diagram" data-play="dBackdoor"></div></div>
+    <div class="card" id="d-passcut"><h3>2v0 pass and cut</h3><p>The top player passes to the wing and basket-cuts. The wing hits her for a layup. Switch lines.</p><div class="diagram" data-play="dPassCut"></div></div>
+    <div class="card" id="d-backdoor"><h3>2v0 dribble-at backdoor</h3><p>The top player dribbles at the wing. The wing plants her outside foot, cuts backdoor and gets a bounce pass.</p><div class="diagram" data-play="dBackdoor"></div></div>
   </div>
-  <div class="card" id="d-threeman"><span class="tag">0:28 · 4 min</span><h3>3v0 pass, cut and fill</h3><p>This is the heart of the offense. Top and two wings: pass, cut, clear to the open spot, fill the top. Go nonstop for 5 passes, then a layup.</p><div class="diagram" data-play="dThree"></div></div>
+  <div class="card" id="d-threeman"><h3>3v0 pass, cut and fill</h3><p>This is the heart of the offense. Top and two wings: pass, cut, clear to the open spot, fill the top. Go nonstop for 5 passes, then a layup.</p><div class="diagram" data-play="dThree"></div></div>
 
-  <h2>Split stations (0:32 · 10 min, swap at 5)</h2>
+  <h2>Split stations (swap halfway)</h2>
   <div class="grid two">
     <div class="card" id="d-post"><span class="tag">Post station</span><h3>Seal, catch, drop step</h3><p>P, the skilled girl and one more player. Teach two moves only: <b>drop step to a power layup</b> and <b>drop step to the middle for a jump hook</b>.</p><div class="diagram" data-play="dPost"></div></div>
     <div class="card" id="d-lowcut"><span class="tag">Post station</span><h3>Low cut, block to block</h3><p>When the ball swings, P cuts under the basket and seals on the new side. Then add the skilled girl flashing to the high post, where she faces up and drives or hits P.</p><div class="diagram" data-play="dLowCut"></div></div>
@@ -154,15 +168,19 @@ li{margin:0 0 5px}
     <div class="card" id="d-closeout"><span class="tag">Guard station</span><h3>Closeout 1v1</h3><p>The coach passes to a wing while her defender closes out. She attacks with two dribbles max and finishes at the rim. Tell the soccer players it's like beating a defender into space.</p></div>
   </div>
 
-  <div class="card" id="d-shell5"><span class="tag">0:42 · 13 min</span><h3>Shell 5v0: install the rules</h3>
-    <ul><li><b>3 min:</b> Rules 1 and 2 only. Freeze the drill and fix the spacing (about 15 ft apart).</li><li><b>3 min:</b> Add Rule 5. P cuts low every time the ball changes sides.</li><li><b>3 min:</b> Add Rules 3 and 4. Coach calls "Dribble at!" or "Deny!" to trigger them.</li><li><b>4 min:</b> Full speed, 5 passes then attack. Then pull P, sub in a guard, and run <b>5-out</b>.</li></ul>
+  <div class="card" id="d-shell5"><h3>Shell 5v0: install the rules</h3>
+    <ul><li><b>3 min:</b> Rules 1 and 2 only. Freeze the drill and fix the spacing (about 15 ft apart).</li><li><b>3 min:</b> Add Rule 5. P cuts low every time the ball changes sides.</li><li><b>3 min:</b> Add Rules 3 and 4. Coach calls "Dribble at!" or "Deny!" to trigger them.</li><li><b>4 min:</b> Add the post entry, kick-out, reversal and reset. Full speed, 5 passes, then attack. Then pull P, sub in a guard, and run <b>5-out</b>.</li></ul>
     <div class="diagram" data-play="motion"></div></div>
 
-  <div class="card" id="d-shell53"><span class="tag">1:00 · 13 min</span><h3>Shell 5v3 (advantage)</h3>
+  <div class="card" id="d-continuous"><h3>Continuous motion 5v0: 5 trips, no shot</h3>
+    <ul><li>Five on the floor and nobody shoots. Run the offense until you hear the whistle. Work the post entry, the kick-out, the reversal and the reset.</li><li>Coach calls out: "Post!", "Reverse!", "Reset!" or "Dribble at!" to trigger each action.</li><li>Rotate guards through every spot. P stays inside, following the ball every time it changes sides.</li><li>Finish: after 5 clean trips, the next layup or open shot is live.</li></ul>
+    <div class="diagram" data-play="continuous"></div></div>
+
+  <div class="card" id="d-shell53"><h3>Shell 5v3 (advantage)</h3>
     <ul><li>Five on offense, three defenders playing man and denying the passing lanes. The denial sets up backdoors.</li><li><b>Scoring:</b> any basket is 1 point. A backdoor layup or post score is 2 points.</li><li>Rotate three players onto offense each turn. <b>P always plays post on offense</b> and defends the post when she isn't on offense.</li><li>Freeze the drill when a player stands after passing, two players share a spot, or P drifts away from the ball.</li></ul>
     <div class="diagram" data-static="dShell"></div></div>
 
-  <div class="card" id="d-scrim"><span class="tag">1:13 · 14 min</span><h3>4v4 constraint scrimmage</h3>
+  <div class="card" id="d-scrim"><h3>4v4 constraint scrimmage</h3>
     <ul><li><b>Rounds 1–2 (6 min):</b> 4-out, no post. Three passes before any shot. A dribble-at must produce a backdoor cut.</li><li><b>Rounds 3–4 (8 min):</b> P plays the block for one team and the skilled girl for the other. Winners stay on, and losers run a sprint.</li><li>If there's time: <b>2 minutes of your 3-2 zone</b> on defense so the offense sees motion against a zone.</li></ul>
     <div class="diagram" data-static="d4v4"></div></div>
 </section>
@@ -255,6 +273,7 @@ const PLAYS={
    {mv:{1:[[250,168]]},t:'Cut to the gap, not the rim. 1 sits in the open middle of the zone. P stays behind it in the short corner.'},
    {pass:'3',mv:{xb:[[112,178]],xa:[[215,232]],xd:[[158,100]],xc:[[330,192]],xe:[[300,95]]},t:'Skip pass over the top, wing to wing. The zone has to run to catch up, so 3 shoots or attacks the gap.'}]},
 
+ d3spot:{start:{2:'RC',3:'RW',1:'TOP',P:'LB'},ghosts:['LC','LW'],labels:[['RC','Corner',-22,34],['RW','Wing',0,34],['TOP','Top',0,34]],intro:'Shoot from the three spots the offense creates: corner, wing and top. P works the blocks.'},
  dPassCut:{start:{1:'TOP',2:'RW'},ball:'1',intro:'Two lines: one at the top, one on the wing.',steps:[
    {pass:'2',mv:{1:[[268,84]]},t:'Pass to the wing, then cut hard to the rim with your hand up.'},
    {pass:'1',t:'The wing hits the cutter for a layup. Switch lines.'}]},
@@ -284,28 +303,36 @@ const PLAYS={
 };
 
 /* ---------- Continuous motion (no shot) ---------- */
-function continuous(trips){
-  const M={TOP:'1',RW:'2',LW:'3',LC:'4'};let pSide='R';const steps=[];
-  for(let t=1;t<=trips;t++){
-    const tag=`<span class="trip">Trip ${t} of ${trips}</span> `;
-    let a=M.TOP,b=M.RW,c=M.LW,d=M.LC;
-    const mv={[a]:['RIM']};let txt=`${a} passes to the right wing and basket-cuts.`;
-    if(pSide==='L'){mv.P=[[250,132],'RB'];pSide='R';txt+=' The ball changed sides, so P cuts low to the right block.';}
-    steps.push({pass:b,mv,t:tag+txt});
-    steps.push({mv:{[a]:[[140,58],'LC'],[d]:['LW'],[c]:['TOP']},t:tag+`No shot, so keep going. ${a} clears to the weak corner, ${d} lifts to the wing and ${c} fills the top.`});
-    M.TOP=c;M.LW=d;M.LC=a;
-    steps.push({pass:c,t:tag+`${b} swings the ball back to the top.`});
-    a=M.TOP;b=M.RW;c=M.LW;d=M.LC;
-    steps.push({pass:c,mv:{[a]:['RIM'],P:[[250,132],'LB']},t:tag+`${a} passes to the left wing and cuts. The ball changed sides, so P cuts low to the left block.`});
-    pSide='L';
-    steps.push({mv:{[a]:[[335,72],'RW'],[b]:['TOP']},t:tag+`Still no shot. ${a} clears to the open right wing and ${b} fills the top.`});
-    M.TOP=b;M.RW=a;
-    steps.push({pass:b,t:tag+`${c} swings the ball back to the top. That's one full trip.`});
-  }
-  steps.push({t:`<span class="trip">Done</span> That's 5 trips with no shot. Every guard has played the top, both wings and the corner. Keep running it until a layup or a good shot opens up.`});
+function continuousMotion(){
+  const M={TOP:'1',RW:'2',LW:'3',LC:'4',RC:null};let pB='RB';const steps=[];let tag='';
+  const O=s=>s==='R'?'L':'R',nm=s=>s==='R'?'right':'left',W=s=>s+'W',C=s=>s+'C',B=s=>s+'B';
+  const mx=(s,p)=>s==='R'?p.slice():[500-p[0],p[1]]; // base coords are written for the right side
+  const push=(o,txt,act)=>{if(o.mv&&!Object.keys(o.mv).length)delete o.mv;o.t=tag+(act?`<span class="act">${act}</span> `:'')+txt;steps.push(o);};
+  const pFollow=(s,mv)=>{if(pB!==B(s)){mv.P=[[250,132],B(s)];pB=B(s);return ' The ball changed sides, so P cuts low, block to block.';}return '';};
+  function passCut(s){const o=O(s),a=M.TOP,w=M[W(s)];const mv={[a]:['RIM']};const ex=pFollow(s,mv);
+    push({pass:w,mv},`${a} passes to the ${nm(s)} wing and basket-cuts, hand up.`+ex,'Pass &amp; cut');
+    if(M[C(o)]){const c=M[C(o)],wo=M[W(o)];push({mv:{[a]:[mx(o,[360,62]),C(o)],[c]:[W(o)],[wo]:['TOP']}},`Not open. ${a} clears to the weak-side corner, ${c} lifts to the wing and ${wo} fills the top.`,'Fill');M.TOP=wo;M[W(o)]=c;M[C(o)]=a;}
+    else{const wo=M[W(o)];push({mv:{[a]:[mx(o,[360,72]),W(o)],[wo]:['TOP']}},`Not open. ${a} clears to the open weak-side wing and ${wo} fills the top.`,'Fill');M.TOP=wo;M[W(o)]=a;}}
+  function postKick(s){const w=M[W(s)];
+    push({mv:{P:[mx(s,[368,140])]},pass:'P',order:'mf'},`${w} feeds the post. P seals her defender, shows a target hand and chins the catch.`,'Post entry');
+    const rel=M[C(s)]?mx(s,[405,270]):mx(s,[458,122]);
+    push({mv:{[w]:[rel]}},`Pass and relocate: ${w} moves to a new spot where P can see her. P reads it: if she's open, drop step and score. If she's doubled, kick it out.`,'Relocate');
+    push({pass:w},`P is doubled, so she kicks it back out to ${w}. Inside-out: now the defense has to scramble.`,'Kick-out');
+    push({mv:{[w]:[W(s)],P:[B(s)]}},`No shot, so ${w} dribbles back to the wing and P re-seals on the block. Same shape, and the offense keeps going.`,'Re-space');}
+  function reset(s){const w=M[W(s)];push({pass:M.TOP},`Nothing there, so ${w} passes back to the top. That's a reset: everyone re-spaces and runs it again.`,'Reset');}
+  function reverse(s){const o=O(s),w=M[W(s)],t=M.TOP,wo=M[W(o)];
+    push({pass:t},`${w} swings it up to the top.`,'Swing');
+    const mv={};const ex=pFollow(o,mv);push({pass:wo,mv},`${t} reverses it to the ${nm(o)} wing.`+ex,'Reversal');}
+  const T=(n,f)=>{tag=`<span class="trip">Trip ${n} of 5</span> `;f();};
+  T(1,()=>{passCut('R');postKick('R');reset('R');});
+  T(2,()=>{passCut('L');reverse('L');});
+  T(3,()=>{postKick('R');reverse('R');});
+  T(4,()=>{reset('L');passCut('R');});
+  T(5,()=>{reverse('R');postKick('L');reset('L');});
+  tag='';push({},`That's 5 trips with no shot. The ball went to both wings, into the post from both sides, got kicked out and reversed, and got reset. Every guard played a new spot. Keep running it until a layup or a good shot opens up.`,'Done');
   return steps;
 }
-PLAYS.continuous={name:'Continuous Motion (5 trips)',when:'If the shot isn’t there, keep running the offense. This is five full trips around the floor with no shot, so the team sees where each player goes next. Tap Play and watch. Use the 1x button to speed it up.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch all 5 trips.',steps:continuous(5)};
+PLAYS.continuous={name:'Continuous Motion (5 trips)',when:'This is what to do when the shot isn’t there. It runs five trips with no shot: pass and cut, fill, post entry, kick-out, ball reversal side to side, and reset. Tap Play to watch it, use 1x to speed it up, or tap Next to walk the team through one step at a time.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch all 5 trips.',steps:continuousMotion()};
 
 /* ---------- Engine ---------- */
 function initState(p){const pos={};for(const k in p.start)pos[k]=pt(p.start[k]);return{pos,ball:p.ball||null};}
@@ -396,7 +423,7 @@ const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%6
 let done={};try{done=JSON.parse(localStorage.getItem('pb-done-'+PRACTICE.date)||'{}');}catch(e){}
 const bHost=document.getElementById('blocks');let cum=0;
 BLOCKS.forEach((b,i)=>{b.s=cum*60;b.e=(cum+b.min)*60;const c=document.createElement('div');c.className='card block'+(done[i]?' done':'');c.id='b'+i;
- c.innerHTML=`<div class="time">${fmt(b.s)}<small>${b.min} min</small></div><div class="body"><h3>${b.title}</h3><ul>${b.items.map(x=>'<li>'+x+'</li>').join('')}</ul>${b.d?`<button class="link" data-d="${b.d}">See drill diagrams →</button>`:''}</div><button class="check" aria-label="Mark done">✓</button>`;
+ c.innerHTML=`<div class="time">${fmt(b.s)}<small>${b.min} min</small></div><div class="body"><h3>${b.title}</h3><ul>${b.items.map(x=>'<li>'+x+'</li>').join('')}</ul>${b.d?`<button class="link" data-d="${b.d}">See the drill →</button>`:''}</div><button class="check" aria-label="Mark done">✓</button>`;
  c.querySelector('.check').onclick=()=>{done[i]=!done[i];c.classList.toggle('done',!!done[i]);try{localStorage.setItem('pb-done-'+PRACTICE.date,JSON.stringify(done));}catch(e){}};
  const l=c.querySelector('[data-d]');if(l)l.onclick=()=>{show('drills');setTimeout(()=>{const t=document.getElementById('d-'+b.d);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});},30);};
  bHost.appendChild(c);cum+=b.min;});
