@@ -168,7 +168,7 @@ li{margin:0 0 5px}
     <div class="card" id="d-post"><span class="tag">Post station</span><h3>Seal, catch, drop step</h3><p>P, the skilled girl and one more player. Teach two moves only: <b>drop step to a power layup</b> and <b>drop step to the middle for a jump hook</b>.</p><div class="diagram" data-play="dPost"></div></div>
     <div class="card" id="d-lowcut"><span class="tag">Post station</span><h3>Low cut, block to block</h3><p>When the ball swings, P cuts under the basket and seals on the new side. Then add the skilled girl flashing to the high post, where she faces up and drives or hits P.</p><div class="diagram" data-play="dLowCut"></div></div>
     <div class="card" id="d-deny"><span class="tag">Guard station</span><h3>1v1 deny to backdoor</h3><p>The defender denies the wing. The wing steps out, plants and cuts backdoor for a bounce pass from the coach.</p><div class="diagram" data-play="dDeny"></div></div>
-    <div class="card" id="d-closeout"><span class="tag">Guard station</span><h3>Closeout 1v1</h3><p>The coach passes to a wing while her defender closes out. She attacks with two dribbles max and finishes at the rim. Tell the soccer players it's like beating a defender into space.</p></div>
+    <div class="card" id="d-closeout"><span class="tag">Guard station</span><h3>Closeout 1v1</h3><p>The coach passes to a wing while her defender closes out. She attacks with two dribbles max and finishes at the rim. Tell the soccer players it's like beating a defender into space.</p><div class="diagram" data-play="dCloseout"></div></div>
   </div>
 
   <div class="card" id="d-shell5"><h3>Shell 5v0: install the rules</h3>
@@ -280,6 +280,10 @@ const PLAYS={
    {pass:'2',t:'The coach tosses the ball to one side. 2 caught it, so she’s on offense.'},
    {mv:{2:[[318,120],[272,78]],3:[[212,122],[228,98]]},t:'2 attacks the rim. 3, at the front of the other line, sprints over to defend.'},
    {mv:{2:['RC'],3:['LC']},t:'Score or stop. Then both go to the back of the other line, and the next two step up.'}]},
+ dCloseout:{start:{C:'TOP',2:'RW',x2:[292,150]},ball:'C',intro:'The coach (C) has the ball. The defender (X) starts in the lane, as if she were helping.',steps:[
+   {pass:'2',mv:{x2:[[392,190]]},t:'The coach passes to the wing. The defender sprints out to close out.'},
+   {mv:{2:[[402,128],[284,74]],x2:[[368,150]]},t:'The defender flew past, so 2 rips through and attacks with two dribbles max. Finish at the rim.'},
+   {t:'If the defender stops short instead, 2 shoots it. Switch roles and go to the other wing.'}]},
  d3spot:{start:{2:'RC',3:'RW',1:'TOP'},ghosts:[],labels:[['RC','1 · Corner',-30,34],['RW','2 · Wing',0,34],['TOP','3 · Top',0,34]],intro:'Spot 1: the corner, spot 2: the wing, spot 3: the top. Make 3 from each spot to move on. Finish all 3 spots and put your hands up to win.'},
  dPassCut:{start:{1:'TOP',2:'RW'},ball:'1',intro:'Two lines: one at the top, one on the wing.',steps:[
    {pass:'2',mv:{1:[[268,84]]},t:'Pass to the wing, then cut hard to the rim with your hand up.'},
