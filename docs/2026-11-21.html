@@ -162,7 +162,7 @@ li{margin:0 0 5px}
     <div class="card" id="d-passcut"><h3>2v0 pass and cut</h3><p>The top player passes to the wing and basket-cuts. The wing hits her for a layup. Switch lines.</p><div class="diagram" data-play="dPassCut"></div></div>
     <div class="card" id="d-backdoor"><h3>2v0 dribble-at backdoor</h3><p>The top player dribbles at the wing. The wing plants her outside foot, cuts backdoor and gets a bounce pass.</p><div class="diagram" data-play="dBackdoor"></div></div>
   </div>
-  <div class="card" id="d-threeman"><h3>3v0 pass, cut and fill</h3><p>This is the heart of the offense. Top and two wings: pass, cut, clear to the open spot, fill the top. Go nonstop for 5 passes, then a layup.</p><div class="diagram" data-play="dThree"></div></div>
+  <div class="card" id="d-threeman"><h3>3v0 pass, cut and fill</h3><p>This is the heart of the offense. Top and two wings: pass, cut, clear to the open spot, fill the top. Run the pattern, then finish with a layup to 3 on her basket cut.</p><div class="diagram" data-play="dThree"></div></div>
 
   <h2>Split stations (swap halfway)</h2>
   <div class="grid two">
@@ -297,7 +297,8 @@ const PLAYS={
    {mv:{1:[[150,70],'LW'],3:['TOP']},t:'1 clears to the left wing, and 3 fills the top.'},
    {pass:'3',t:'The ball goes back to the top.'},
    {pass:'1',mv:{3:['RIM']},t:'3 passes left and cuts.'},
-   {mv:{3:[[340,72],'RW'],2:['TOP']},t:'3 clears right and 2 fills the top. Keep going for 5 passes, then a layup.'}]},
+   {pass:'3',t:'1 hits 3 on the basket cut.'},
+   {mv:{3:[[252,64]]},t:'3 finishes the layup. Rebound, get back in line, and the next group goes.'}]},
  dPost:{start:{P:'RB',2:'RW'},ball:'2',intro:'P on the block, a feeder on the wing.',steps:[
    {mv:{P:[[360,126]]},t:'P seals with a wide base and shows a target hand.'},
    {pass:'P',t:'The wing feeds the post. P catches and chins the ball.'},
