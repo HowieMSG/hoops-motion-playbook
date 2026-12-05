@@ -315,7 +315,7 @@ const PLAYS={
 };
 
 /* ---------- Continuous motion (no shot) ---------- */
-function continuousMotion(){
+function continuousMotion(withSkip){
   const M={TOP:'1',RW:'2',LW:'3',LC:'4',RC:null};let pB='RB';const steps=[];let tag='';
   const O=s=>s==='R'?'L':'R',nm=s=>s==='R'?'right':'left',W=s=>s+'W',C=s=>s+'C',B=s=>s+'B';
   const mx=(s,p)=>s==='R'?p.slice():[500-p[0],p[1]]; // base coords are written for the right side
@@ -340,16 +340,17 @@ function continuousMotion(){
     push({pass:wo,mv},`Skip pass! The defense sagged toward the ball, so ${w} throws it over the top to ${wo} on the far wing. The ball changed sides.`+ex+cr,'Skip');}
   function reset(s){const w=M[W(s)];push({pass:M.TOP},`${w} passes back to the top. That's a reset: everyone re-spaces, and the next pass starts a new trip.`,'Reset');}
   const T=(lbl,f)=>{tag=`<span class="trip">${lbl}</span> `;f();};
-  T('Start',()=>{passCut('R');skip('R');reset('L');});
+  T('Start',()=>{passCut('R');withSkip?skip('R'):reverse('R');reset('L');});
   T('Trip 1 of 5',()=>{passCut('L');postKick('L');reverse('L');reset('R');});
   T('Trip 2 of 5',()=>{passCut('R');reverse('R');reset('L');});
   T('Trip 3 of 5',()=>{passCut('L');reverse('L');reset('R');});
-  T('Trip 4 of 5',()=>{passCut('R');skip('R');reset('L');});
+  T('Trip 4 of 5',()=>{passCut('R');withSkip?skip('R'):reverse('R');reset('L');});
   T('Trip 5 of 5',()=>{passCut('L');reverse('L');postKick('R');reset('R');});
-  tag='';push({},`That's the full motion, 5 trips with no shot. The ball swung side to side, went in to the post and back out, and was skipped and reset. Every player moved on every pass. Keep running it until a layup or a good shot opens up.`,'Done');
+  tag='';push({},`That's the full motion, 5 trips with no shot. The ball swung side to side, went in to the post and back out${withSkip?', and was skipped and reset':' and was reset'}. Every player moved on every pass. Keep running it until a layup or a good shot opens up.`,'Done');
   return steps;
 }
-PLAYS.continuous={name:'Continuous Motion (5 trips)',when:'This is what to do when the shot isn’t there. It opens with an entry and a skip pass, then runs five trips with no shot. Every pass gets a cut and a fill, and the ball swings side to side with post entries, kick-outs and resets. The corner always stays on the weak side. Tap Play to watch, use 1x to speed it up, or tap Next to walk the team through it.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch the start and all 5 trips.',steps:continuousMotion()};
+PLAYS.continuous={name:'Continuous Motion + Skip (5 trips)',when:'This is what to do when the shot isn’t there. It opens with an entry and a skip pass, then runs five trips with no shot. Every pass gets a cut and a fill, and the ball swings side to side with post entries, kick-outs and resets. The corner always stays on the weak side. Tap Play to watch, use 1x to speed it up, or tap Next to walk the team through it.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch the start and all 5 trips.',steps:continuousMotion(true)};
+PLAYS.continuousNoSkip={name:'Continuous Motion, no skip (5 trips)',when:'The same full motion, but every side change goes through the top: swing and reversal, no skip pass. Every pass gets a cut and a fill, P cuts low each time the ball changes sides, and the corner runs the baseline. Tap Play to watch or Next to walk through it.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch the start and all 5 trips.',steps:continuousMotion(false)};
 
 /* ---------- Engine ---------- */
 function initState(p){const pos={};for(const k in p.start)pos[k]=pt(p.start[k]);return{pos,ball:p.ball||null};}
@@ -418,7 +419,7 @@ document.querySelectorAll('[data-legend]').forEach(e=>e.innerHTML=LEG);
 document.querySelectorAll('[data-play],[data-static]').forEach(h=>buildDiagram(h,h.dataset.play||h.dataset.static));
 
 /* ---------- Plays tab ---------- */
-const PLAYLIST=['motion','continuous','backdoor','post','fiveout','zone'];
+const PLAYLIST=['motion','continuousNoSkip','continuous','backdoor','post','fiveout','zone'];
 const chips=document.getElementById('playChips');
 function choosePlay(key){chips.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===key));document.getElementById('playTitle').textContent=PLAYS[key].name;document.getElementById('playWhen').textContent=PLAYS[key].when;buildDiagram(document.getElementById('playHost'),key);}
 PLAYLIST.forEach(k=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=PLAYS[k].name;b.onclick=()=>choosePlay(k);chips.appendChild(b);});
