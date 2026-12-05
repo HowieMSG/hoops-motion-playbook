@@ -144,8 +144,9 @@ li{margin:0 0 5px}
     <ul><li>Two lines, one at each end of the foul line. The coach stands in the middle with the ball.</li><li>Nobody knows who's getting it. The coach tosses the ball to one side, and that player is on offense and has to score.</li><li>The player at the front of the other line is on defense. She sprints to stop the ball.</li><li>Play it out to a score or a stop, then both go to the back of the other line. Keep score by line.</li></ul>
     <div class="callout">This teaches the offense to attack right away and the defense to react and recover. Both happen in the motion offense.</div>
     <div class="diagram" data-play="dCompLay"></div></div>
-  <div class="card" id="d-3spot"><h3>3-spot shooting</h3>
-    <ul><li>Shoot from the three motion spots: <b>corner, wing and top</b>. Pairs: one shoots, one rebounds and passes. Take 5 shots per spot, then switch.</li><li>Every catch is a jump stop facing the basket, ready to shoot. These are the catches you'll get in the offense.</li><li>P works the blocks: catch, chin, drop step and power layup, both sides.</li></ul>
+  <div class="card" id="d-3spot"><h3>3-spot shooting (team race)</h3>
+    <ul><li>Two teams, one at each basket. The three spots are the motion spots: <b>corner, wing and top</b>.</li><li>A team needs <b>3 makes from a spot</b> before it moves to the next one. Shoot, rebound your own shot, pass to the next player and go to the back of the line.</li><li>Finish all 3 spots, then everyone puts a hand up to win.</li><li><b>The losing team runs a suicide.</b></li></ul>
+    <div class="callout">Every catch should be a jump stop facing the basket, ready to shoot. These are the shots the offense creates.</div>
     <div class="diagram" data-static="d3spot"></div></div>
 
   <h2>Motion offense progression</h2>
@@ -279,7 +280,7 @@ const PLAYS={
    {pass:'2',t:'The coach tosses the ball to one side. 2 caught it, so she’s on offense.'},
    {mv:{2:[[318,120],[272,78]],3:[[212,122],[228,98]]},t:'2 attacks the rim. 3, at the front of the other line, sprints over to defend.'},
    {mv:{2:['RC'],3:['LC']},t:'Score or stop. Then both go to the back of the other line, and the next two step up.'}]},
- d3spot:{start:{2:'RC',3:'RW',1:'TOP',P:'LB'},ghosts:['LC','LW'],labels:[['RC','Corner',-22,34],['RW','Wing',0,34],['TOP','Top',0,34]],intro:'Shoot from the three spots the offense creates: corner, wing and top. P works the blocks.'},
+ d3spot:{start:{2:'RC',3:'RW',1:'TOP'},ghosts:[],labels:[['RC','1 · Corner',-30,34],['RW','2 · Wing',0,34],['TOP','3 · Top',0,34]],intro:'Spot 1: the corner, spot 2: the wing, spot 3: the top. Make 3 from each spot to move on. Finish all 3 spots and put your hands up to win.'},
  dPassCut:{start:{1:'TOP',2:'RW'},ball:'1',intro:'Two lines: one at the top, one on the wing.',steps:[
    {pass:'2',mv:{1:[[268,84]]},t:'Pass to the wing, then cut hard to the rim with your hand up.'},
    {pass:'1',t:'The wing hits the cutter for a layup. Switch lines.'}]},
