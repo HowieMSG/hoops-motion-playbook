@@ -103,7 +103,7 @@ li{margin:0 0 5px}
     <div class="card"><div class="rule-h"><span class="rule-n">3</span><h3>Dribble at you = backdoor</h3></div><p>If a teammate dribbles toward you, cut backdoor to the basket.</p><div class="diagram" data-play="r3"></div></div>
     <div class="card"><div class="rule-h"><span class="rule-n">4</span><h3>Overplayed = backdoor</h3></div><p>If your defender denies the pass, step out, plant and cut to the rim.</p><div class="diagram" data-play="r4"></div></div>
     <div class="card"><div class="rule-h"><span class="rule-n">5</span><h3>Post follows the ball</h3></div><p>P stays on the ball side. When the ball changes sides, she cuts low, block to block. She crashes every shot.</p><div class="diagram" data-play="r5"></div></div>
-    <div class="card"><h3>Corner rule and skip pass</h3><p><b>The corner always stays on the weak side.</b> When the ball changes sides, the corner runs the baseline to the other corner. This keeps the ball side open for P and the wing.</p><p><b>Skip pass:</b> When the defense sags toward the ball, throw it over the top to the far wing. P cuts low and the corner runs the baseline, the same as on a reversal.</p><button class="link" data-goplay="continuous">Watch it in Continuous Motion →</button></div>
+    <div class="card"><h3>Corner rule and skip pass</h3><p><b>The corner always stays on the weak side.</b> When the ball changes sides, the corner is suddenly on the ball side. She makes a <b>backdoor cut</b> to the rim (layup if open) and runs through to the other wing, and that wing drops to the weak-side corner. This keeps the ball side open for P.</p><p><b>Skip pass:</b> When the defense sags toward the ball, throw it over the top to the far wing. P cuts low and the corner backdoor cuts through, the same as on a reversal.</p><button class="link" data-goplay="continuous">Watch it in Continuous Motion →</button></div>
     <div class="card"><h3>Team constraint</h3><p><b>Three passes before a jump shot.</b> A layup is always OK.</p>
       <div class="callout"><b>Against a zone:</b> Use the same spots and rules, but cut into the gaps instead of to the rim. P moves to the short corner behind the zone. A skip pass from one wing to the other is usually open. See <button class="link" data-goplay="zone">the zone play →</button></div>
       <div class="callout"><b>Two lineups, same rules.</b> <i>Big</i> (P + 1 + 3 guards) runs 4-out 1-in. <i>Small</i> (1 + 4 fast guards) runs 5-out and pairs well with your half-court trap.</div>
@@ -177,7 +177,7 @@ li{margin:0 0 5px}
     <div class="diagram" data-play="motion"></div></div>
 
   <div class="card" id="d-continuous"><h3>Continuous motion 5v0: 5 trips, no shot</h3>
-    <ul><li>Five on the floor and nobody shoots. Open with the entry and a skip pass, then run trips until you hear the whistle. Work the post entry, the kick-out, the reversal and the reset.</li><li>Corner rule: when the ball changes sides, the corner runs the baseline to the weak side.</li><li>Coach calls out: "Post!", "Skip!", "Reverse!", "Reset!" or "Dribble at!" to trigger each action.</li><li>Rotate guards through every spot. P stays inside, following the ball every time it changes sides.</li><li>Finish: after 5 clean trips, the next layup or open shot is live.</li></ul>
+    <ul><li>Five on the floor and nobody shoots. Open with the entry and a skip pass, then run trips until you hear the whistle. Work the post entry, the kick-out, the reversal and the reset.</li><li>Corner rule: when the ball changes sides, the corner backdoor cuts and runs through to the other wing. That wing drops to the corner.</li><li>Coach calls out: "Post!", "Skip!", "Reverse!", "Reset!" or "Dribble at!" to trigger each action.</li><li>Rotate guards through every spot. P stays inside, following the ball every time it changes sides.</li><li>Finish: after 5 clean trips, the next layup or open shot is live.</li></ul>
     <div class="diagram" data-play="continuous"></div></div>
 
   <div class="card" id="d-shell53"><h3>Shell 5v3 (advantage)</h3>
@@ -321,8 +321,11 @@ function continuousMotion(withSkip){
   const mx=(s,p)=>s==='R'?p.slice():[500-p[0],p[1]]; // base coords are written for the right side
   const push=(o,txt,act)=>{if(o.mv&&!Object.keys(o.mv).length)delete o.mv;o.t=tag+(act?`<span class="act">${act}</span> `:'')+txt;steps.push(o);};
   const pFollow=(s,mv)=>{if(pB!==B(s)){mv.P=[[250,132],B(s)];pB=B(s);return ' P cuts low, block to block, to stay on the ball side.';}return '';};
-  // corner always stays on the weak side: when the ball changes sides she runs the baseline
-  const cornerRun=(to,mv)=>{const from=O(to),c=M[C(from)];if(!c)return '';mv[c]=[mx(from,[350,20]),mx(to,[350,20]),C(to)];M[C(to)]=c;M[C(from)]=null;return ` ${c} runs the baseline to the new weak-side corner.`;};
+  // corner always stays on the weak side: when the ball changes sides she backdoor cuts through to the far wing
+  // when the ball changes sides to o, the corner (now ball side) backdoor cuts through to the far wing, and that wing drops to the weak corner
+  function cutThrough(s){const o=O(s),c=M[C(o)],ws=M[W(s)];if(!c)return;
+    push({mv:{[c]:[mx(o,[262,80]),mx(s,[320,112]),W(s)],[ws]:[C(s)]}},`${c} makes a backdoor cut from the corner. If she's open, it's a layup. If not, she runs through to the other wing, and ${ws} drops to the weak-side corner.`,'Backdoor through');
+    M[W(s)]=c;M[C(s)]=ws;M[C(o)]=null;}
   function passCut(s){const o=O(s),a=M.TOP,w=M[W(s)],c=M[C(o)],wo=M[W(o)];const mv={[a]:['RIM']};const ex=pFollow(s,mv);
     push({pass:w,mv},`${a} passes to ${w} on the ${nm(s)} wing and basket-cuts, hand up.`+ex,'Pass &amp; cut');
     push({mv:{[a]:[mx(o,[360,62]),C(o)],[c]:[W(o)],[wo]:['TOP']}},`Not open. ${a} clears to the weak-side corner, ${c} lifts to the wing and ${wo} fills the top. Everybody moved.`,'Fill');
@@ -334,10 +337,10 @@ function continuousMotion(withSkip){
     push({mv:{[w]:[W(s)],P:[B(s)]}},`No shot, so ${w} lifts back to the wing and P re-seals on the block.`,'Re-space');}
   function reverse(s){const o=O(s),w=M[W(s)],t=M.TOP,wo=M[W(o)];
     push({pass:t},`${w} swings it up to the top.`,'Swing');
-    const mv={};const ex=pFollow(o,mv);const cr=cornerRun(s,mv);
-    push({pass:wo,mv},`${t} reverses it to ${wo} on the ${nm(o)} wing. The ball changed sides.`+ex+cr,'Reversal');}
-  function skip(s){const o=O(s),w=M[W(s)],wo=M[W(o)];const mv={};const ex=pFollow(o,mv);const cr=cornerRun(s,mv);
-    push({pass:wo,mv},`Skip pass! The defense sagged toward the ball, so ${w} throws it over the top to ${wo} on the far wing. The ball changed sides.`+ex+cr,'Skip');}
+    const mv={};const ex=pFollow(o,mv);
+    push({pass:wo,mv},`${t} reverses it to ${wo} on the ${nm(o)} wing. The ball changed sides.`+ex,'Reversal');cutThrough(s);}
+  function skip(s){const o=O(s),w=M[W(s)],wo=M[W(o)];const mv={};const ex=pFollow(o,mv);
+    push({pass:wo,mv},`Skip pass! The defense sagged toward the ball, so ${w} throws it over the top to ${wo} on the far wing. The ball changed sides.`+ex,'Skip');cutThrough(s);}
   function reset(s){const w=M[W(s)];push({pass:M.TOP},`${w} passes back to the top. That's a reset: everyone re-spaces, and the next pass starts a new trip.`,'Reset');}
   const T=(lbl,f)=>{tag=`<span class="trip">${lbl}</span> `;f();};
   T('Start',()=>{passCut('R');withSkip?skip('R'):reverse('R');reset('L');});
@@ -349,8 +352,8 @@ function continuousMotion(withSkip){
   tag='';push({},`That's the full motion, 5 trips with no shot. The ball swung side to side, went in to the post and back out${withSkip?', and was skipped and reset':' and was reset'}. Every player moved on every pass. Keep running it until a layup or a good shot opens up.`,'Done');
   return steps;
 }
-PLAYS.continuous={name:'Continuous Motion + Skip (5 trips)',when:'This is what to do when the shot isn’t there. It opens with an entry and a skip pass, then runs five trips with no shot. Every pass gets a cut and a fill, and the ball swings side to side with post entries, kick-outs and resets. The corner always stays on the weak side. Tap Play to watch, use 1x to speed it up, or tap Next to walk the team through it.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch the start and all 5 trips.',steps:continuousMotion(true)};
-PLAYS.continuousNoSkip={name:'Continuous Motion, no skip (5 trips)',when:'The same full motion, but every side change goes through the top: swing and reversal, no skip pass. Every pass gets a cut and a fill, P cuts low each time the ball changes sides, and the corner runs the baseline. Tap Play to watch or Next to walk through it.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch the start and all 5 trips.',steps:continuousMotion(false)};
+PLAYS.continuous={name:'Continuous Motion + Skip (5 trips)',when:'This is what to do when the shot isn’t there. It opens with an entry and a skip pass, then runs five trips with no shot. Every pass gets a cut and a fill, and the ball swings side to side with post entries, kick-outs and resets. The corner backdoor cuts through every time the ball changes sides. Tap Play to watch, use 1x to speed it up, or tap Next to walk the team through it.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch the start and all 5 trips.',steps:continuousMotion(true)};
+PLAYS.continuousNoSkip={name:'Continuous Motion, no skip (5 trips)',when:'The same full motion, but every side change goes through the top: swing and reversal, no skip pass. Every pass gets a cut and a fill, P cuts low each time the ball changes sides, and the corner backdoor cuts through to the other wing. Tap Play to watch or Next to walk through it.',start:BASE,ball:'1',intro:'Starting shape: 1 at the top, 2 and 3 on the wings, 4 in the weak corner, P on the ball-side block. Tap Play to watch the start and all 5 trips.',steps:continuousMotion(false)};
 
 /* ---------- Engine ---------- */
 function initState(p){const pos={};for(const k in p.start)pos[k]=pt(p.start[k]);return{pos,ball:p.ball||null};}
