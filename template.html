@@ -332,9 +332,9 @@ function motion41(script){
     mv.P=[[250,124],t];pB=t;return ' 5 slides along the baseline to the weak-side block.';};
   const A={
     slotToCorner(s){const o=O(s),a=M[SL(s)],c=M[C(s)],so=M[SL(o)],co=M[C(o)];
-      push({pass:c,mv:{[a]:['RIM']}},`${a} passes ${nm(s)} to ${c} in the corner and basket-cuts, hand up. Layup if she's open.`,'Slot → corner');
+      push({pass:c,mv:{[a]:['RIM']}},`${a} passes ${nm(s)} to ${c} in the corner. She keeps eye contact and flashes the lane to the rim, hand up. Layup if she's open.`,'Slot → corner');
       const mv={[a]:[mx(o,[330,72]),C(o)],[co]:[SL(o)],[so]:[SL(s)]};const ex=five(s,true,mv);
-      push({mv},`Pass ${nm(s)}, cut ${nm(o)}: ${a} runs through to the ${nm(o)} corner. ${co} lifts up to the slot and ${so} slides over to the ball side.`+ex,'Fill');
+      push({mv},`Pass ${nm(s)}, cut ${nm(o)}: ${a} isn't open, so she keeps going to the ${nm(o)} corner. ${so} fills for ${a} in the ball-side slot, ${co} fills for ${so} in the other slot, and ${a} ends up where ${co} was.`+ex,'Fill');
       M[C(o)]=a;M[SL(o)]=co;M[SL(s)]=so;},
     cornerToSlot(s){const c=M[C(s)],t=M[SL(s)];
       push({pass:t,mv:{[c]:[mx(s,[292,90])]}},`${c} passes up to ${t} in the slot and basket-cuts.`,'Corner → slot');
