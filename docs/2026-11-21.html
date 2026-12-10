@@ -333,7 +333,7 @@ function motion41(script){
     mv.P=[t];pB=t;return ' The ball is back up top, so 5 steps up to the foul line.';};
   const A={
     slotToCorner(s){const o=O(s),a=M[SL(s)],c=M[C(s)],so=M[SL(o)],co=M[C(o)];
-      push({pass:c,mv:{[a]:['RIM']}},`${a} passes ${nm(s)} to ${c} in the corner. Then ${a} keeps eye contact and flashes the lane to the rim, hand up. Layup if ${a} is open. ${c} stays deep in the corner.,'Slot → corner');
+      push({pass:c,mv:{[a]:['RIM']}},`${a} passes ${nm(s)} to ${c} in the corner. Then ${a} keeps eye contact and flashes the lane to the rim, hand up. Layup if ${a} is open. ${c} stays deep in the corner.`,'Slot → corner');
       const mv={[a]:[mx(o,[330,72]),C(o)],[co]:[SL(o)],[so]:[SL(s)]};const ex=five(s,true,mv);
       push({mv},`Pass ${nm(s)}, cut ${nm(o)}: ${a} isn't open, so she keeps going to the ${nm(o)} corner. ${so} fills for ${a} in the ball-side slot, ${co} fills for ${so} in the other slot, and ${a} ends up where ${co} was.`+ex,'Fill');
       M[C(o)]=a;M[SL(o)]=co;M[SL(s)]=so;},
