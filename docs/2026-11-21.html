@@ -354,6 +354,16 @@ const PLAYS={
    {pass:'1',t:'4 inbounds to whoever is open. Here it’s 1.'},
    {mv:{3:[[330,300]],5:[[170,330]],4:[[260,620]],x3:[[330,340]],x5:[[170,370]],x4:[[260,660]]},t:'As soon as 1 catches it, everybody else runs down the court to clear space. 2 stays back as the escape valve.'},
    {mv:{1:[[430,600],[400,470]],x1:[[400,640]],2:[[160,720]]},t:'1 attacks the open floor 1v1. If she gets jammed up, 2 is right behind her to catch the ball and keep going.'}]},
+ blob:{court:'bob',name:'4 Across Inbound',when:'Baseline out of bounds from the 4 Across look. The ball-side screener always flashes to the corner as the outlet, and the away-side screener always rolls to the middle. If 4 inbounds from the other side, 3 and 5 switch jobs.',start:{4:[318,-25],1:[452,192],3:[330,192],5:[170,192],2:[48,192]},ball:'4',intro:'4 Across under our basket: 1 and 2 at foul line extended, 3 and 5 at the elbows. 4 inbounds on the right side.',steps:[
+   {mv:{1:[[395,236],[300,150],[198,82]],2:[[105,236],[200,150],[300,92]]},t:'4 slaps the ball. 3 sets a screen for 1, and 5 sets a screen for 2. 1 runs off 3’s screen and cuts to the backside of the basket. 2 runs off 5’s screen.'},
+   {mv:{3:['RC'],5:[[250,158]]},t:'The ball-side screener (3) flashes to the corner as the outlet. The away-side screener (5) rolls to the middle, just inside the foul line.'},
+   {pass:'1',t:'Read it: 1 on the backside, 2 in front of the rim, 5 in the middle, 3 in the corner. Here, 1 is open on the backside.'},
+   {mv:{1:[[230,62]]},t:'Layup.'}]},
+ blobOutlet:{court:'bob',name:'4 Across Inbound: outlet',when:'The same inbound play when the cutters are covered. Hit the corner outlet and flow right into the motion.',start:{4:[318,-25],1:[452,192],3:[330,192],5:[170,192],2:[48,192]},ball:'4',intro:'Same 4 Across inbound. This time the cutters are covered.',steps:[
+   {mv:{1:[[395,236],[300,150],[198,82]],2:[[105,236],[200,150],[300,92]]},t:'4 slaps the ball. 3 sets a screen for 1, and 5 sets a screen for 2. 1 runs off 3’s screen and cuts to the backside of the basket. 2 runs off 5’s screen.'},
+   {mv:{3:['RC'],5:[[250,158]]},t:'The ball-side screener (3) flashes to the corner as the outlet. The away-side screener (5) rolls to the middle, just inside the foul line.'},
+   {pass:'3',t:'Everything is covered, so 4 hits the outlet, 3, in the corner.'},
+   {mv:{4:[[318,30],'RS'],1:['LC'],2:['LS'],5:['RB']},t:'4 steps in, and everyone fills their motion spots: 1 and 3 in the corners, 2 and 4 in the slots. The ball is in the corner, so 5 is on the strong-side block. Run the motion.'}]},
  d3spot:{start:{2:'RC',3:'RW',1:'TOP'},ghosts:[],labels:[['RC','1 · Corner',-30,34],['RW','2 · Wing',0,34],['TOP','3 · Top',0,34]],intro:'Spot 1: the corner, spot 2: the wing, spot 3: the top. Make 3 from each spot to move on. Finish all 3 spots and put your hands up to win.'},
  dPassCut:{start:{1:'TOP',2:'RW'},ball:'1',intro:'Two lines: one at the top, one on the wing.',steps:[
    {pass:'2',mv:{1:[[268,84]]},t:'Pass to the wing, then cut hard to the rim with your hand up.'},
@@ -469,10 +479,10 @@ function tween(ms,fn){return new Promise(r=>{const t0=performance.now();const f=
 function buildDiagram(host,key,opts={}){
   const play=PLAYS[key];const steps=play.steps||[];
   host.innerHTML='';
-  const full=play.court==='full';const R=full?22:17;
-  const svg=el('svg',{viewBox:full?'0 0 500 985':'0 0 500 370',role:'img','aria-label':play.name||'Court diagram'},host);
+  const full=play.court==='full',bob=play.court==='bob';const R=full?22:17;
+  const svg=el('svg',{viewBox:full?'0 0 500 985':(bob?'0 -50 500 420':'0 0 500 370'),role:'img','aria-label':play.name||'Court diagram'},host);
   if(full){svg.style.maxWidth='520px';svg.style.margin='0 auto';}
-  svg.innerHTML=full?COURT_FULL:COURT;
+  svg.innerHTML=full?COURT_FULL:(bob?'<rect x="0" y="-50" width="500" height="50" fill="#dcc08f"/>'+COURT:COURT);
   const gGhost=el('g',{},svg),gArr=el('g',{},svg),gLab=el('g',{},svg),gPl=el('g',{},svg);
   (play.ghosts||[]).forEach(s=>{const p=S[s];el('circle',{cx:p[0],cy:p[1],r:17,fill:'none',stroke:'#7a5a33','stroke-width':2,'stroke-dasharray':'4 4'},gGhost);});
   (play.labels||[]).forEach(([s,txt,dx,dy])=>{const p=S[s];const t=el('text',{x:p[0]+dx,y:p[1]+dy,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#5b3f1c'},gLab);t.textContent=txt;});
@@ -517,7 +527,7 @@ document.querySelectorAll('[data-legend]').forEach(e=>e.innerHTML=LEG);
 document.querySelectorAll('[data-play],[data-static]').forEach(h=>buildDiagram(h,h.dataset.play||h.dataset.static));
 
 /* ---------- Plays tab ---------- */
-const PLAYLIST=['motion','continuousNoSkip','continuous','backdoor','post','fiveout','zone'];
+const PLAYLIST=['motion','continuousNoSkip','continuous','blob','blobOutlet','backdoor','post','fiveout','zone'];
 const chips=document.getElementById('playChips');
 function choosePlay(key){chips.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===key));document.getElementById('playTitle').textContent=PLAYS[key].name;document.getElementById('playWhen').textContent=PLAYS[key].when;buildDiagram(document.getElementById('playHost'),key);}
 PLAYLIST.forEach(k=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=PLAYS[k].name;b.onclick=()=>choosePlay(k);chips.appendChild(b);});
