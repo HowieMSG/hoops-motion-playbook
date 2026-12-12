@@ -12,7 +12,7 @@ header{padding:calc(env(safe-area-inset-top) + 14px) max(16px,env(safe-area-inse
 header h1{margin:0;font-size:20px;letter-spacing:.2px}
 header p{margin:2px 0 0;opacity:.75;font-size:14px}
 nav{position:sticky;top:0;z-index:10;background:var(--navy);display:flex;gap:6px;padding:6px max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));box-shadow:0 2px 6px rgba(0,0,0,.15)}
-nav button{flex:1;border:0;border-radius:10px;padding:11px 4px;font-family:inherit;font-weight:700;font-size:14px;background:rgba(255,255,255,.13);color:#fff;cursor:pointer}
+nav button{flex:1;min-width:0;border:0;border-radius:10px;padding:11px 4px;font-family:inherit;font-weight:700;font-size:14px;background:rgba(255,255,255,.13);color:#fff;cursor:pointer}
 nav button.on{background:#fff;color:var(--navy)}
 main{max-width:1000px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-right)) calc(50px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 section.tab{display:none}
@@ -74,6 +74,7 @@ li{margin:0 0 5px}
 <nav>
   <button data-tab="offense" class="on">Offense</button>
   <button data-tab="plays">Plays</button>
+  <button data-tab="press">Press</button>
   <button data-tab="drills">Drills</button>
   <button data-tab="practice">Practice</button>
 </nav>
@@ -129,6 +130,43 @@ li{margin:0 0 5px}
     <p class="muted" id="playWhen"></p>
     <div class="diagram" id="playHost"></div>
     <div class="legend" data-legend></div>
+  </div>
+</section>
+
+<!-- ============ PRESS BREAK ============ -->
+<section class="tab" id="tab-press">
+  <div class="card" id="d-pressbreak">
+    <h2>Press break: 4 Across</h2>
+    <p>This works against both man and zone presses. It's based on Highlight Hoops' <a href="https://www.youtube.com/watch?v=ERwYnW7AFMs">4 Across press break</a>.</p>
+    <h3>Setup</h3>
+    <p>Four players spread across the foul line and foul line extended in the backcourt:</p>
+    <ul>
+      <li><b>1</b>: guard, strong-side foul line extended</li>
+      <li><b>3</b>: guard or ball handler, strong-side elbow</li>
+      <li><b>5</b>: center, weak-side elbow</li>
+      <li><b>2</b>: guard, weak-side foul line extended</li>
+      <li><b>4</b>: inbounds the ball. She slaps it and yells "Break!"</li>
+    </ul>
+    <div class="legend" data-legend></div>
+  </div>
+  <div class="card">
+    <h3>vs a zone press</h3>
+    <ul>
+      <li>On "Break!", pass right away to 1. 3 sprints long down the court. If 3 is open, it's a layup. That happens more than you'd think.</li>
+      <li>If 3 isn't open: 5 flashes to the middle, 4 steps in behind the ball, and 2 stays. Now the floor makes an X.</li>
+      <li>Swing it around the back (1 to 4 to 2). When the ball gets to 2, 5 pops out and 3 comes back flashing into the middle.</li>
+      <li>Get it to the middle and up the court. No layup? Bring it out and run the offense.</li>
+    </ul>
+    <div class="diagram" data-play="pbZone"></div>
+  </div>
+  <div class="card">
+    <h3>vs a man press</h3>
+    <ul>
+      <li>Same setup, but now we need screens. 3 and 5 screen, and 1 and 2 loop around them and come back out to catch the ball.</li>
+      <li>As soon as someone catches it, everybody else runs down the court to clear space.</li>
+      <li>2 stays in the backcourt as the escape valve in case 1 gets jammed up.</li>
+    </ul>
+    <div class="diagram" data-play="pbMan"></div>
   </div>
 </section>
 
@@ -221,6 +259,22 @@ const COURT=`
 <line x1="220" y1="38" x2="280" y2="38" stroke="#555" stroke-width="5"/>
 <circle cx="250" cy="52" r="8" fill="none" stroke="#e65100" stroke-width="3"/>
 <rect x="1.5" y="1.5" width="497" height="367" fill="none" stroke="#fff" stroke-width="3"/>`;
+const COURT_FULL=`
+<rect x="0" y="0" width="500" height="985" fill="#ecd2a6"/>
+<rect x="0" y="940" width="500" height="45" fill="#dcc08f"/>
+<rect x="170" y="0" width="160" height="190" fill="#d9a56b" stroke="#fff" stroke-width="3"/>
+<circle cx="250" cy="190" r="60" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M55 0 L55 80 A197 197 0 0 0 445 80 L445 0" fill="none" stroke="#fff" stroke-width="3"/>
+<line x1="220" y1="38" x2="280" y2="38" stroke="#555" stroke-width="5"/>
+<circle cx="250" cy="52" r="8" fill="none" stroke="#e65100" stroke-width="3"/>
+<rect x="170" y="750" width="160" height="190" fill="#d9a56b" stroke="#fff" stroke-width="3"/>
+<circle cx="250" cy="750" r="60" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M55 940 L55 860 A197 197 0 0 1 445 860 L445 940" fill="none" stroke="#fff" stroke-width="3"/>
+<line x1="220" y1="902" x2="280" y2="902" stroke="#555" stroke-width="5"/>
+<circle cx="250" cy="888" r="8" fill="none" stroke="#e65100" stroke-width="3"/>
+<line x1="0" y1="470" x2="500" y2="470" stroke="#fff" stroke-width="3"/>
+<circle cx="250" cy="470" r="60" fill="none" stroke="#fff" stroke-width="3"/>
+<rect x="1.5" y="1.5" width="497" height="937" fill="none" stroke="#fff" stroke-width="3"/>`;
 const COLORS={3:['#e0a100','#222'],P:['#c62828','#fff'],C:['#6b6b6b','#fff']};
 function tokenColors(id){if(id[0]==='x')return['#fff','#555'];return COLORS[id]||['#2b4fa8','#fff'];}
 function label(id){return id[0]==='x'?'X':(id==='P'?'5':id);}
@@ -287,6 +341,19 @@ const PLAYS={
    {pass:'2',mv:{x2:[[392,190]]},t:'The coach passes to the wing. The defender sprints out to close out.'},
    {mv:{2:[[402,128],[284,74]],x2:[[368,150]]},t:'The defender flew past, so 2 rips through and attacks with two dribbles max. Finish at the rim.'},
    {t:'If the defender stops short instead, 2 shoots it. Switch roles and go to the other wing.'}]},
+ pbZone:{court:'full',name:'4 Across vs a zone press',start:{4:[300,962],1:[452,752],3:[330,752],5:[170,752],2:[48,752],xa:[330,818],xb:[170,818],xc:[390,560],xd:[110,560],xe:[250,250]},ball:'4',intro:'4 Across: 1 at strong-side foul line extended, 3 at the strong-side elbow, 5 at the weak-side elbow, 2 at weak-side foul line extended. 4 inbounds.',steps:[
+   {pass:'1',mv:{3:[[330,620],[322,425]]},t:'4 slaps the ball, yells “Break!” and passes right away to 1. At the same time, 3 sprints long down the court. If 3 is open, hit her for the layup.'},
+   {mv:{5:[[250,640]],4:[[275,885]],xa:[[420,770]],xc:[[430,680]],xb:[[215,760]]},t:'3 isn’t open. 5 flashes to the middle, 4 steps in behind the ball as the safety, and 2 stays. Now it’s an X: 1 and 2 on the sides, 4 behind, 5 in the middle, 3 up top.'},
+   {pass:'4',mv:{xa:[[330,800]],xb:[[200,800]]},t:'If the middle isn’t open, swing it around the back. 1 passes to 4.'},
+   {pass:'2',mv:{xb:[[110,770]],xd:[[80,680]],xa:[[250,790]]},t:'4 swings it to 2 on the other side.'},
+   {mv:{5:[[130,600]],3:[[250,555]],xc:[[300,520]]},t:'The ball got to 2, so 5 pops out and 3 comes back flashing into the middle.'},
+   {pass:'3',t:'2 hits 3 in the middle. Get the ball to the middle and up the court.'},
+   {mv:{3:[[250,330],[262,118]],5:[[90,330],[150,140]],1:[[440,480],[380,170]],xe:[[205,205]]},t:'3 attacks up the middle with 1 and 5 running the lanes. Look for the wide-open layup. If it isn’t there, bring it back out and run the offense.'}]},
+ pbMan:{court:'full',name:'4 Across vs a man press',start:{4:[300,962],1:[452,752],3:[330,752],5:[170,752],2:[48,752],x1:[452,800],x2:[48,800],x3:[330,805],x5:[170,805],x4:[300,915]},ball:'4',intro:'Same 4 Across setup. Against man-to-man, we add screens.',steps:[
+   {mv:{1:[[445,690],[330,690],[283,780],[392,872]],2:[[55,690],[170,690],[217,780],[108,872]],x1:[[440,705],[378,712]],x2:[[60,705],[122,712]]},t:'3 and 5 set screens. 1 and 2 loop around them and come back out toward the ball to catch it. Their defenders get caught on the screens.'},
+   {pass:'1',t:'4 inbounds to whoever is open. Here it’s 1.'},
+   {mv:{3:[[330,300]],5:[[170,330]],4:[[260,620]],x3:[[330,340]],x5:[[170,370]],x4:[[260,660]]},t:'As soon as 1 catches it, everybody else runs down the court to clear space. 2 stays back as the escape valve.'},
+   {mv:{1:[[430,600],[400,470]],x1:[[400,640]],2:[[160,720]]},t:'1 attacks the open floor 1v1. If she gets jammed up, 2 is right behind her to catch the ball and keep going.'}]},
  d3spot:{start:{2:'RC',3:'RW',1:'TOP'},ghosts:[],labels:[['RC','1 · Corner',-30,34],['RW','2 · Wing',0,34],['TOP','3 · Top',0,34]],intro:'Spot 1: the corner, spot 2: the wing, spot 3: the top. Make 3 from each spot to move on. Finish all 3 spots and put your hands up to win.'},
  dPassCut:{start:{1:'TOP',2:'RW'},ball:'1',intro:'Two lines: one at the top, one on the wing.',steps:[
    {pass:'2',mv:{1:[[268,84]]},t:'Pass to the wing, then cut hard to the rim with your hand up.'},
@@ -402,20 +469,22 @@ function tween(ms,fn){return new Promise(r=>{const t0=performance.now();const f=
 function buildDiagram(host,key,opts={}){
   const play=PLAYS[key];const steps=play.steps||[];
   host.innerHTML='';
-  const svg=el('svg',{viewBox:'0 0 500 370',role:'img','aria-label':play.name||'Court diagram'},host);
-  svg.innerHTML=COURT;
+  const full=play.court==='full';const R=full?22:17;
+  const svg=el('svg',{viewBox:full?'0 0 500 985':'0 0 500 370',role:'img','aria-label':play.name||'Court diagram'},host);
+  if(full){svg.style.maxWidth='520px';svg.style.margin='0 auto';}
+  svg.innerHTML=full?COURT_FULL:COURT;
   const gGhost=el('g',{},svg),gArr=el('g',{},svg),gLab=el('g',{},svg),gPl=el('g',{},svg);
   (play.ghosts||[]).forEach(s=>{const p=S[s];el('circle',{cx:p[0],cy:p[1],r:17,fill:'none',stroke:'#7a5a33','stroke-width':2,'stroke-dasharray':'4 4'},gGhost);});
   (play.labels||[]).forEach(([s,txt,dx,dy])=>{const p=S[s];const t=el('text',{x:p[0]+dx,y:p[1]+dy,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#5b3f1c'},gLab);t.textContent=txt;});
   const tok={};
   const st0=initState(play);
-  for(const id in st0.pos){const g=el('g',{},gPl);const[f,tc]=tokenColors(id);el('circle',{r:17,fill:f,stroke:id[0]==='x'?'#555':'#fff','stroke-width':id[0]==='x'?2.5:2.5},g);const t=el('text',{'text-anchor':'middle',dy:'0.35em','font-size':id[0]==='x'?17:16,'font-weight':800,fill:tc,'font-family':'-apple-system,Segoe UI,Roboto,sans-serif'},g);t.textContent=label(id);tok[id]=g;}
+  for(const id in st0.pos){const g=el('g',{},gPl);const[f,tc]=tokenColors(id);el('circle',{r:R,fill:f,stroke:id[0]==='x'?'#555':'#fff','stroke-width':id[0]==='x'?2.5:2.5},g);const t=el('text',{'text-anchor':'middle',dy:'0.35em','font-size':full?20:(id[0]==='x'?17:16),'font-weight':800,fill:tc,'font-family':'-apple-system,Segoe UI,Roboto,sans-serif'},g);t.textContent=label(id);tok[id]=g;}
   const ball=el('circle',{r:7.5,fill:'#f57c00',stroke:'#6d3200','stroke-width':2},gPl);
   const setP=(id,p)=>tok[id].setAttribute('transform',`translate(${p[0]},${p[1]})`);
   const setB=p=>{ball.setAttribute('cx',p[0]);ball.setAttribute('cy',p[1]);};
   const bOff=p=>[p[0]+13,p[1]-13];
   function head(p,col){const n=p.length;const a=p[n-2],b=p[n-1];const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const L=13,W=6.5;const pts=[[b[0],b[1]],[b[0]-L*Math.cos(ang)+W*Math.sin(ang),b[1]-L*Math.sin(ang)-W*Math.cos(ang)],[b[0]-L*Math.cos(ang)-W*Math.sin(ang),b[1]-L*Math.sin(ang)+W*Math.cos(ang)]];el('polygon',{points:pts.map(q=>q.join(',')).join(' '),fill:col},gArr);}
-  function drawArrows(arr){gArr.innerHTML='';arr.forEach(a=>{let p=shorten(a.pts,19,20);if(p.length<2||plen(p)<6)return;const col=a.t==='def'?'#777':'#1b1b1b';let draw=a.t==='drib'?zig(p):p;el('polyline',{points:draw.map(q=>q.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':a.t==='def'?2:3,'stroke-dasharray':a.t==='pass'?'9 7':(a.t==='def'?'4 4':'none'),'stroke-linejoin':'round','stroke-linecap':'round'},gArr);head(p,col);});}
+  function drawArrows(arr){gArr.innerHTML='';arr.forEach(a=>{let p=shorten(a.pts,R+2,R+3);if(p.length<2||plen(p)<6)return;const col=a.t==='def'?'#777':'#1b1b1b';let draw=a.t==='drib'?zig(p):p;el('polyline',{points:draw.map(q=>q.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':a.t==='def'?2:3,'stroke-dasharray':a.t==='pass'?'9 7':(a.t==='def'?'4 4':'none'),'stroke-linejoin':'round','stroke-linecap':'round'},gArr);head(p,col);});}
   function render(s){for(const id in s.pos)setP(id,s.pos[id]);if(s.ball){ball.style.display='';setB(bOff(s.pos[s.ball]));}else ball.style.display='none';}
   render(st0);
   if(!steps.length){if(play.intro){const c=document.createElement('div');c.className='cap';c.textContent=play.intro;host.appendChild(c);}return;}
