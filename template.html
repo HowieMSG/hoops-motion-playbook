@@ -162,9 +162,10 @@ li{margin:0 0 5px}
   <div class="card">
     <h3>vs a man press</h3>
     <ul>
-      <li>Same setup, but now we need screens. 3 and 5 screen, and 1 and 2 loop around them and come back out to catch the ball.</li>
-      <li>As soon as someone catches it, everybody else runs down the court to clear space.</li>
-      <li>2 stays in the backcourt as the escape valve in case 1 gets jammed up.</li>
+      <li>Same movement as against the zone. On "Break!", pass to 1, and 3 sprints long.</li>
+      <li>5 flashes to the middle, 4 steps in behind the ball, and 2 stays wide.</li>
+      <li><b>The second pass goes to 5 in the middle.</b> Then work it up the court on diagonals: 5 to 2 up the sideline, then 2 to 3 cutting to the rim.</li>
+      <li>No layup? Bring it out and run the motion.</li>
     </ul>
     <div class="diagram" data-play="pbMan"></div>
   </div>
@@ -349,11 +350,15 @@ const PLAYS={
    {mv:{5:[[130,600]],3:[[250,555]],xc:[[300,520]]},t:'The ball got to 2, so 5 pops out and 3 comes back flashing into the middle.'},
    {pass:'3',t:'2 hits 3 in the middle. Get the ball to the middle and up the court.'},
    {mv:{3:[[250,330],[262,118]],5:[[90,330],[150,140]],1:[[440,480],[380,170]],xe:[[205,205]]},t:'3 attacks up the middle with 1 and 5 running the lanes. Look for the wide-open layup. If it isn’t there, bring it back out and run the offense.'}]},
- pbMan:{court:'full',name:'4 Across vs a man press',start:{4:[300,962],1:[452,752],3:[330,752],5:[170,752],2:[48,752],x1:[452,800],x2:[48,800],x3:[330,805],x5:[170,805],x4:[300,915]},ball:'4',intro:'Same 4 Across setup. Against man-to-man, we add screens.',steps:[
-   {mv:{1:[[445,690],[330,690],[283,780],[392,872]],2:[[55,690],[170,690],[217,780],[108,872]],x1:[[440,705],[378,712]],x2:[[60,705],[122,712]]},t:'3 and 5 set screens. 1 and 2 loop around them and come back out toward the ball to catch it. Their defenders get caught on the screens.'},
-   {pass:'1',t:'4 inbounds to whoever is open. Here it’s 1.'},
-   {mv:{3:[[330,300]],5:[[170,330]],4:[[260,620]],x3:[[330,340]],x5:[[170,370]],x4:[[260,660]]},t:'As soon as 1 catches it, everybody else runs down the court to clear space. 2 stays back as the escape valve.'},
-   {mv:{1:[[430,600],[400,470]],x1:[[400,640]],2:[[160,720]]},t:'1 attacks the open floor 1v1. If she gets jammed up, 2 is right behind her to catch the ball and keep going.'}]},
+ pbMan:{court:'full',name:'4 Across vs a man press',start:{4:[300,962],1:[452,752],3:[330,752],5:[170,752],2:[48,752],x1:[440,806],x2:[60,806],x3:[330,806],x5:[170,806],x4:[300,915]},ball:'4',intro:'Same 4 Across setup and the same movement as against the zone. Now each defender is guarding one girl.',steps:[
+   {pass:'1',mv:{3:[[330,620],[322,425]],x3:[[338,640],[342,480]]},t:'4 slaps the ball, yells “Break!” and passes to 1. 3 sprints long down the court, and her defender has to chase her.'},
+   {mv:{5:[[250,640]],4:[[275,885]],x5:[[218,690]],x4:[[292,845]],x1:[[425,800]]},t:'5 flashes to the middle, 4 steps in behind the ball as the safety, and 2 stays wide. 5 has her defender on her back, so she shows a target hand.'},
+   {pass:'5',t:'Second pass: 1 hits 5 in the middle. Once the ball is in the middle, the press is beaten.'},
+   {mv:{2:[[60,600],[75,430]],1:[[440,620],[425,500]],x2:[[95,610],[105,470]],x1:[[410,640],[395,530]]},t:'5 turns and faces up the court. 2 sprints up the left sideline, and 1 runs the right lane.'},
+   {pass:'2',t:'5 throws it ahead on a diagonal to 2.'},
+   {mv:{3:[[310,300],[292,190]],x3:[[330,330],[318,240]]},t:'3 cuts back toward the rim.'},
+   {pass:'3',t:'Another diagonal pass: 2 hits 3 cutting to the basket.'},
+   {mv:{3:[[262,118]]},t:'Layup. If it isn’t there, bring it back out and run the motion.'}]},
  blob:{court:'bob',name:'4 Across Inbound',when:'Baseline out of bounds from the 4 Across look. The ball-side screener always flashes to the corner as the outlet, and the away-side screener always rolls to the middle. If 4 inbounds from the other side, 3 and 5 switch jobs.',start:{4:[318,-25],1:[452,192],3:[330,192],5:[170,192],2:[48,192]},ball:'4',intro:'4 Across under our basket: 1 and 2 at foul line extended, 3 and 5 at the elbows. 4 inbounds on the right side.',steps:[
    {mv:{1:[[395,236],[300,150],[198,82]],2:[[105,236],[200,150],[300,92]]},t:'4 slaps the ball. 3 sets a screen for 1, and 5 sets a screen for 2. 1 runs off 3’s screen and cuts to the backside of the basket. 2 runs off 5’s screen.'},
    {mv:{3:['RC'],5:[[250,158]]},t:'The ball-side screener (3) flashes to the corner as the outlet. The away-side screener (5) rolls to the middle, just inside the foul line.'},
